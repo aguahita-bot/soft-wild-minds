@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Wild Minds</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --paper: #fffdf8;
+      --bone: #f5f1ea;
+      --chalk: #ffffff;
+      --soft-pink: #ffd7ef;
+      --volt: #b8ff2c;
+      --violet: #7d5cff;
+      --blue: #aee7ff;
+      --red: #ff5d73;
+      --line: 2.5px solid var(--ink);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --pill: 999px;
+      --shadow: 5px 5px 0 var(--ink);
+      --shadow-lg: 9px 9px 0 var(--ink);
+      --font-display: 'Caveat', cursive;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 215, 239, .8), transparent 22rem),
+        radial-gradient(circle at 86% 20%, rgba(174, 231, 255, .75), transparent 20rem),
+        linear-gradient(180deg, var(--paper), var(--bone));
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a, button { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 999;
+      background: var(--ink);
+      color: white;
+      padding: 10px 14px;
+      border-radius: var(--pill);
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 28px;
+      border-bottom: var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,253,248,.88);
+      backdrop-filter: blur(14px);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -.04em;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: var(--line);
+      border-radius: 15px 22px 14px 22px;
+      background: var(--chalk);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: var(--font-display);
+      font-size: 24px;
+      transform: rotate(-2deg);
+    }
+    .brand-text { line-height: .9; font-family: var(--font-display); font-size: 30px; }
+    .brand-sub { display: block; font-family: var(--font-body); font-size: 9px; letter-spacing: .19em; text-transform: uppercase; opacity: .55; margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: var(--pill);
+    }
+    .nav-links a:hover { background: var(--chalk); outline: 2px solid var(--ink); }
+
+    .btn {
+      border: var(--line);
+      border-radius: var(--pill);
+      background: var(--chalk);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 900;
+      padding: 11px 18px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+    .btn-solid { background: var(--ink); color: white; }
+    .btn-pink { background: var(--soft-pink); }
+    .btn-volt { background: var(--volt); }
+    .nav-menu { display: none; }
+
+    .hero {
+      min-height: calc(100vh - 78px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr);
+      border-bottom: var(--line);
+    }
+    .hero-copy {
+      padding: clamp(44px, 7vw, 86px) 32px clamp(42px, 7vw, 72px);
+      border-right: var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      opacity: .55;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(58px, 8vw, 116px);
+      line-height: .86;
+      letter-spacing: -.035em;
+      max-width: 790px;
+    }
+    .hero h1 .wild {
+      display: inline-block;
+      transform: rotate(-3deg);
+      background: var(--ink);
+      color: var(--chalk);
+      border-radius: 26px;
+      padding: 0 .13em .07em;
+      text-shadow: none;
+    }
+    .hero-sub {
+      margin-top: 26px;
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.65;
+      max-width: 560px;
+      opacity: .76;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+    .tiny-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+      max-width: 560px;
+    }
+    .proof-chip {
+      border: 1.8px solid var(--ink);
+      background: var(--chalk);
+      border-radius: var(--pill);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .hero-stage {
+      position: relative;
+      padding: 34px 24px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(184,255,44,.58), transparent 14rem),
+        repeating-linear-gradient(90deg, rgba(10,10,10,.045) 0 1px, transparent 1px 52px),
+        var(--bone);
+    }
+    .hero-stage::before {
+      content: '';
+      position: absolute;
+      inset: 28px;
+      border: var(--line);
+      border-radius: 44px 44px 0 0;
+      background: rgba(255,255,255,.34);
+      pointer-events: none;
+    }
+    .hero-card {
+      position: relative;
+      width: min(330px, 82vw);
+      min-height: 520px;
+      border: var(--line);
+      border-bottom: 0;
+      border-radius: 38px 38px 0 0;
+      background: var(--chalk);
+      box-shadow: var(--shadow-lg);
+      padding: 22px 18px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .roomie-art {
+      width: 245px;
+      height: 390px;
+      border: 2px dashed rgba(10,10,10,.22);
+      border-radius: 110px 110px 34px 34px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: rgba(10,10,10,.42);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff, var(--bone));
+    }
+    .roomie-art strong { display: block; font-family: var(--font-display); font-size: 34px; letter-spacing: 0; text-transform: none; color: var(--ink); opacity: .72; }
+    .mask-toggle {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      border: var(--line);
+      border-radius: var(--pill);
+      background: var(--soft-pink);
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .hero-note {
+      position: absolute;
+      right: 18px;
+      top: 28px;
+      width: 172px;
+      border: var(--line);
+      border-radius: 18px;
+      background: var(--chalk);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.15;
+      transform: rotate(3deg);
+      z-index: 2;
+    }
+    .aura {
+      position: absolute;
+      border: var(--line);
+      border-radius: 50%;
+      background: var(--chalk);
+      box-shadow: 3px 3px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      animation: float 4s ease-in-out infinite;
+      z-index: 3;
+    }
+    .aura.one { width: 56px; height: 56px; left: 8%; bottom: 20%; background: var(--blue); }
+    .aura.two { width: 44px; height: 44px; right: 11%; bottom: 35%; background: var(--soft-pink); animation-delay: -1.3s; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+
+    .mood-strip {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: var(--line);
+      background: var(--chalk);
+    }
+    .mood-strip::-webkit-scrollbar { display: none; }
+    .mood-chip {
+      flex: 0 0 auto;
+      border: 0;
+      border-right: var(--line);
+      background: transparent;
+      padding: 14px 24px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 54px;
+    }
+    .mood-chip[aria-pressed="true"] { background: var(--ink); color: white; }
+
+    .section { padding: clamp(52px, 7vw, 84px) 32px; border-bottom: var(--line); }
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .section h2 { font-family: var(--font-display); font-size: clamp(42px, 5vw, 72px); line-height: .9; letter-spacing: -.02em; }
+    .section-p { max-width: 520px; line-height: 1.65; opacity: .68; }
+
+    .object-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+    .object-card {
+      min-height: 190px;
+      border: var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--chalk);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .16s, box-shadow .16s;
+    }
+    .object-card:hover { transform: translate(-3px, -3px) rotate(-.7deg); box-shadow: var(--shadow-lg); }
+    .object-icon {
+      width: 62px;
+      height: 62px;
+      border: var(--line);
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 29px;
+      background: var(--bone);
+    }
+    .object-card:nth-child(2n) .object-icon { background: var(--soft-pink); }
+    .object-card:nth-child(3n) .object-icon { background: var(--blue); }
+    .object-card:nth-child(4n) .object-icon { background: var(--volt); }
+    .object-title { font-family: var(--font-display); font-size: 25px; font-weight: 700; line-height: .95; margin-top: 16px; }
+    .object-sub { font-size: 12px; line-height: 1.35; opacity: .62; margin-top: 8px; font-weight: 700; }
+
+    .note-grid { display: grid; grid-template-columns: .9fr 1.1fr; border-bottom: var(--line); }
+    .daily-note { padding: 58px 32px; border-right: var(--line); display: grid; place-items: center; }
+    .note-card {
+      max-width: 460px;
+      border: var(--line);
+      border-radius: 28px;
+      background: var(--chalk);
+      box-shadow: var(--shadow-lg);
+      padding: 32px;
+      position: relative;
+      transform: rotate(-1deg);
+    }
+    .note-card::before { content: 'field note'; position: absolute; top: -18px; left: 24px; background: var(--volt); border: var(--line); border-radius: var(--pill); padding: 6px 12px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; }
+    .note-text { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; font-weight: 700; }
+    .manifesto { padding: 58px 32px; background: rgba(255,255,255,.38); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .manifesto h2 { max-width: 650px; }
+    .manifesto p { max-width: 560px; line-height: 1.65; opacity: .7; }
+
+    .roomie-row { display: grid; grid-template-columns: repeat(8, minmax(120px, 1fr)); gap: 16px; overflow-x: auto; padding-bottom: 8px; }
+    .roomie-card { border: var(--line); border-radius: 24px; background: var(--chalk); box-shadow: var(--shadow); overflow: hidden; min-width: 120px; }
+    .roomie-avatar { aspect-ratio: 3/4; background: linear-gradient(180deg, var(--bone), var(--chalk)); display: grid; place-items: end center; padding: 12px; border-bottom: var(--line); position: relative; }
+    .roomie-avatar::before { content: attr(data-aura); position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 50%; display: grid; place-items: center; background: var(--soft-pink); font-size: 16px; }
+    .mini-figure { width: 74%; height: 82%; border: 2px dashed rgba(10,10,10,.22); border-radius: 48px 48px 18px 18px; display: grid; place-items: center; font-size: 34px; opacity: .55; }
+    .roomie-meta { padding: 13px 12px 15px; }
+    .roomie-name { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: .9; }
+    .roomie-role { margin-top: 7px; font-size: 9px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; opacity: .55; line-height: 1.3; }
+
+    .phone-grid { display: grid; grid-template-columns: .9fr 1.1fr; border-bottom: var(--line); }
+    .phone-zone { padding: 62px 32px; border-right: var(--line); display: grid; place-items: center; }
+    .phone-frame { width: min(320px, 86vw); border: 3px solid var(--ink); border-radius: 44px; background: var(--ink); padding: 13px; box-shadow: var(--shadow-lg); }
+    .phone-screen { min-height: 570px; border: 2px solid var(--ink); border-radius: 34px; background: var(--paper); overflow: hidden; }
+    .phone-bar { background: var(--ink); color: white; display: flex; justify-content: space-between; padding: 11px 18px; font-size: 10px; font-weight: 900; letter-spacing: .12em; }
+    .phone-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; min-height: 524px; }
+    .phone-greeting { font-family: var(--font-display); font-size: 31px; line-height: .95; font-weight: 700; }
+    .weather-card { border: 2px solid var(--ink); border-radius: 22px; background: var(--chalk); padding: 14px; box-shadow: 3px 3px 0 var(--ink); }
+    .weather-card p { font-size: 12px; opacity: .68; margin-top: 5px; line-height: 1.35; }
+    .phone-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .phone-chip { border: 1.8px solid var(--ink); border-radius: var(--pill); padding: 7px 10px; background: var(--chalk); font-weight: 800; font-size: 12px; cursor: pointer; }
+    .phone-chip[aria-pressed="true"] { background: var(--ink); color: white; }
+    .tiny-win { margin-top: auto; border: 2px solid var(--ink); border-radius: 22px; background: var(--soft-pink); padding: 15px; font-family: var(--font-display); font-size: 22px; line-height: 1.05; font-weight: 700; }
+    .phone-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; border-top: 1.5px solid rgba(10,10,10,.14); padding-top: 12px; }
+    .phone-nav span { text-align: center; font-size: 9px; font-weight: 900; text-transform: uppercase; opacity: .55; }
+    .phone-copy { padding: 62px 32px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .feature-list { display: grid; gap: 12px; max-width: 540px; }
+    .feature-item { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; font-weight: 700; }
+    .feature-dot { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; background: var(--volt); margin-top: 3px; flex: 0 0 auto; }
+
+    .sos-banner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 28px 32px; border-bottom: var(--line); background: var(--ink); color: white; }
+    .sos-left { display: flex; gap: 14px; align-items: center; }
+    .sos-badge { width: 54px; height: 54px; border: 2px solid white; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: var(--red); color: var(--ink); }
+    .sos-text h3 { font-size: 17px; margin-bottom: 3px; }
+    .sos-text p { opacity: .78; font-size: 13px; }
+    .sos-banner .btn { border-color: white; box-shadow: none; }
+
+    footer { padding: 34px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: var(--paper); }
+    .footer-brand { font-family: var(--font-display); font-size: 30px; font-weight: 700; }
+    .footer-tag { font-size: 12px; opacity: .58; font-weight: 700; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { font-size: 12px; font-weight: 900; text-decoration: none; opacity: .62; }
+    .footer-links a:hover { opacity: 1; }
+
+    @media (max-width: 1050px) {
+      .object-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { border-right: 0; border-bottom: var(--line); }
+      .hero-stage { min-height: 620px; }
+      .nav-links { display: none; }
+      .nav-menu { display: inline-flex; }
+    }
+    @media (max-width: 760px) {
+      .nav { padding: 13px 16px; }
+      .brand-text { font-size: 25px; }
+      .brand-sub { display: none; }
+      .nav .btn-solid { display: none; }
+      .hero-copy { padding: 46px 20px; }
+      .hero h1 { font-size: clamp(56px, 18vw, 86px); }
+      .hero-stage { min-height: 550px; padding-inline: 16px; }
+      .hero-card { min-height: 470px; }
+      .roomie-art { height: 330px; }
+      .hero-note { right: 10px; top: 16px; width: 145px; font-size: 18px; }
+      .section { padding: 48px 20px; }
+      .section-top { display: block; }
+      .section-p { margin-top: 12px; }
+      .object-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .object-card { min-height: 170px; }
+      .note-grid, .phone-grid { grid-template-columns: 1fr; }
+      .daily-note, .phone-zone { border-right: 0; border-bottom: var(--line); padding: 48px 20px; }
+      .manifesto, .phone-copy { padding: 48px 20px; }
+      .roomie-row { grid-template-columns: repeat(8, 138px); }
+      .sos-banner { padding: 24px 20px; }
+      footer { padding: 30px 20px; }
+    }
+    @media (max-width: 420px) {
+      .object-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .mood-chip { padding-inline: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to main</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a class="nav-brand" href="#">
+      <span class="brand-mark">swm</span>
+      <span class="brand-text">Soft Wild Minds<span class="brand-sub">nervous system homebase</span></span>
+    </a>
+    <div class="nav-links" aria-label="Primary links">
+      <a href="#spaces">spaces</a>
+      <a href="#roomies">roomies</a>
+      <a href="#phone">app</a>
+      <a href="#sos">SOS</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn nav-menu" type="button" aria-label="Open menu">☰</button>
+      <a class="btn btn-solid" href="#spaces">enter the space →</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">a soft homebase for loud little brains</p>
+        <h1 id="hero-title">For soft people with <span class="wild">wild</span> minds.</h1>
+        <p class="hero-sub">A cozy, collectible digital world for regulation, reflection, relationships, identity, emotional weather, and the weird tiny tools that keep you human.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#spaces">enter the space →</a>
+          <a class="btn btn-pink" href="#phone">check my brain weather</a>
+          <a class="btn" href="#roomies">meet the roomies</a>
+        </div>
+        <div class="tiny-proof" aria-label="Soft Wild Minds features">
+          <span class="proof-chip">modular masks</span>
+          <span class="proof-chip">aura companions</span>
+          <span class="proof-chip">tiny wins</span>
+          <span class="proof-chip">field notes</span>
+          <span class="proof-chip">SOS one tap away</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Featured roomie art placeholder">
+        <div class="aura one" aria-hidden="true">🫧</div>
+        <div class="aura two" aria-hidden="true">🦇</div>
+        <div class="hero-note">soft is not weak.<br>wild is not wrong.</div>
+        <div class="hero-card">
+          <div class="mask-toggle">mask: on / off</div>
+          <div class="roomie-art">
+            <span><strong>Lala PNG</strong>drop roomie art here</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mood-strip" role="group" aria-label="How is your brain today?">
+      <button class="mood-chip" type="button" aria-pressed="true">☁️ foggy</button>
+      <button class="mood-chip" type="button" aria-pressed="false">✨ sparkly</button>
+      <button class="mood-chip" type="button" aria-pressed="false">🔊 too loud</button>
+      <button class="mood-chip" type="button" aria-pressed="false">📴 offline</button>
+      <button class="mood-chip" type="button" aria-pressed="false">🌧️ heavy</button>
+      <button class="mood-chip" type="button" aria-pressed="false">🌱 okay actually</button>
+      <button class="mood-chip" type="button" aria-pressed="false">🌀 spiraling</button>
+      <button class="mood-chip" type="button" aria-pressed="false">🔥 overstimulated</button>
+    </div>
+
+    <section class="section" id="spaces" aria-labelledby="spaces-title">
+      <div class="section-top">
+        <h2 id="spaces-title">Choose a door.</h2>
+        <p class="section-p">Not endless homepage clutter. Just the main rooms: tap what your nervous system needs and let the site do the tiny lantern-work.</p>
+      </div>
+      <div class="object-grid">
+        <a class="object-card" href="#"><div><div class="object-icon">📓</div><h3 class="object-title">Write It Out</h3><p class="object-sub">brain dump, check-in, notes to future you</p></div></a>
+        <a class="object-card" href="#"><div><div class="object-icon">🎧</div><h3 class="object-title">Music Room</h3><p class="object-sub">playlists for burnout, focus, spirals, dopamine</p></div></a>
+        <a class="object-card" href="#"><div><div class="object-icon">🕯️</div><h3 class="object-title">Reset Room</h3><p class="object-sub">grounding, sensory detective, tiny wins</p></div></a>
+        <a class="object-card" href="#"><div><div class="object-icon">🧭</div><h3 class="object-title">Explore</h3><p class="object-sub">neuroscience, culture, myth, wonder cabinet</p></div></a>
+        <a class="object-card" href="#"><div><div class="object-icon">🫀</div><h3 class="object-title">Heart Atlas</h3><p class="object-sub">attachment spirals, reassurance, fantasy vs reality</p></div></a>
+        <a class="object-card" href="#"><div><div class="object-icon">⭐</div><h3 class="object-title">Safe Space</h3><p class="object-sub">crisis tools, safe people, what to do right now</p></div></a>
+      </div>
+    </section>
+
+    <section class="note-grid" aria-labelledby="manifesto-title">
+      <div class="daily-note">
+        <div class="note-card">
+          <p class="note-text">You don't need to become a whole new person today. Just come back to your little body. One tiny win counts. ☆</p>
+        </div>
+      </div>
+      <div class="manifesto">
+        <p class="eyebrow">the vibe check</p>
+        <h2 id="manifesto-title">Not clinical. Not cringe. Not another beige wellness hallway.</h2>
+        <p>SWM should feel like a handmade app-room you found in a backpack: clay characters, sharp black lines, soft gothic sweetness, playful tools, and enough structure to keep your brain from turning into a haunted browser tab.</p>
+        <a class="btn btn-volt" href="#roomies">see the universe →</a>
+      </div>
+    </section>
+
+    <section class="section" id="roomies" aria-labelledby="roomies-title">
+      <div class="section-top">
+        <h2 id="roomies-title">Meet the roomies.</h2>
+        <p class="section-p">Each roomie carries a soft self, a wild mask, a themed bag, and a tiny aura. Their cards can become portals into each room later.</p>
+      </div>
+      <div class="roomie-row" aria-label="Roomie character cards">
+        <article class="roomie-card"><div class="roomie-avatar" data-aura="🦇"><div class="mini-figure">🎧</div></div><div class="roomie-meta"><h3 class="roomie-name">Melo</h3><p class="roomie-role">music & mood</p></div></article>
+        <article class="roomie-card"><div class="roomie-avatar" data-aura="🎮"><div class="mini-figure">🌿</div></div><div class="roomie-meta"><h3 class="roomie-name">Moss</h3><p class="roomie-role">reset & ground</p></div></article>
+        <article class="roomie-card"><div class="roomie-avatar" data-aura="💌"><div class="mini-figure">🌹</div></div><div class="roomie-meta"><h3 class="roomie-name">Thea</h3><p class="roomie-role">heart atlas</p></div></article>
+        <article class="roomie-card"><div class="roomie-avatar" data-aura="🧠"><div class="mini-figure">🐰</div></div><div class="roomie-meta"><h3 class="roomie-name">Sol</h3><p class="roomie-role">explore & wonder</p></div></article>
+        <article class="roomie-card"><div class="roomie-avatar" data-aura="💜"><div class="mini-figure">🥷</div></div><div class="roomie-meta"><h3 class="roomie-name">Kai</h3><p class="roomie-role">logic & systems</p></div></article>
+        <article class="roomie-card"><div class="roomie-avatar" data-aura="🫀"><div class="mini-figure">🧢</div></div><div class="roomie-meta"><h3 class="roomie-name">Lennox</h3><p class="roomie-role">people & community</p></div></article>
+        <article class="roomie-card"><div class="roomie-avatar" data-aura="🌸"><div class="mini-figure">🧶</div></div><div class="roomie-meta"><h3 class="roomie-name">Lala</h3><p class="roomie-role">home & heart</p></div></article>
+        <article class="roomie-card"><div class="roomie-avatar" data-aura="🕊️"><div class="mini-figure">🤠</div></div><div class="roomie-meta"><h3 class="roomie-name">Naj</h3><p class="roomie-role">heart atlas</p></div></article>
+      </div>
+    </section>
+
+    <section class="phone-grid" id="phone" aria-labelledby="phone-title">
+      <div class="phone-zone">
+        <div class="phone-frame" aria-label="Mobile app preview">
+          <div class="phone-screen">
+            <div class="phone-bar"><span>SWM</span><span>9:41</span></div>
+            <div class="phone-body">
+              <div class="phone-greeting">welcome back,<br>Naeda.</div>
+              <div class="weather-card">
+                <strong>brain weather</strong>
+                <p>Pick the closest cloud. No essays required unless you want to spiral elegantly in paragraph form.</p>
+              </div>
+              <div class="phone-chips">
+                <button class="phone-chip" type="button" aria-pressed="true">☁️ foggy</button>
+                <button class="phone-chip" type="button" aria-pressed="false">🔊 too loud</button>
+                <button class="phone-chip" type="button" aria-pressed="false">🌀 spiraling</button>
+                <button class="phone-chip" type="button" aria-pressed="false">🌱 okay</button>
+              </div>
+              <div class="tiny-win">tiny win unlocked:<br>you noticed what you needed.</div>
+              <div class="phone-nav"><span>🏠<br>home</span><span>🛏️<br>room</span><span>🎧<br>music</span><span>⭐<br>SOS</span><span>👥<br>roomies</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-copy">
+        <p class="eyebrow">mobile-first, human-first</p>
+        <h2 id="phone-title">A space that grows with you.</h2>
+        <p class="section-p">The homepage now hints at the actual product: daily check-ins, themed rooms, roomie portals, collectible stickers, and crisis support that stays easy to reach.</p>
+        <div class="feature-list">
+          <div class="feature-item"><span class="feature-dot"></span><span>Mood check-ins that route people to the right room.</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Roomies are not decoration. They become guides, mascots, and navigation.</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Safe Space and SOS stay visible without making the whole site feel scary.</span></div>
+          <div class="feature-item"><span class="feature-dot"></span><span>Cleaner mobile layout, bigger tap targets, reduced-motion support, and accessible pressed states.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sos-banner" id="sos" aria-label="Crisis center">
+      <div class="sos-left">
+        <div class="sos-badge">SOS</div>
+        <div class="sos-text">
+          <h3>Safe Space is always one tap away.</h3>
+          <p>ground now · text or call 988 · find safe people · get through the next minute</p>
+        </div>
+      </div>
+      <a class="btn btn-solid" href="#">ground now →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <div class="footer-brand">Soft Wild Minds</div>
+      <div class="footer-tag">soft is not weak. wild is not wrong. you belong here.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">about</a>
+      <a href="#roomies">roomies</a>
+      <a href="#spaces">spaces</a>
+      <a href="#sos">safe space</a>
+      <a href="#">privacy</a>
+    </div>
+  </footer>
+
+  <script>
+    function makePressedGroup(selector) {
+      document.querySelectorAll(selector).forEach(button => {
+        button.addEventListener('click', () => {
+          const group = button.parentElement;
+          group.querySelectorAll(selector).forEach(item => item.setAttribute('aria-pressed', 'false'));
+          button.setAttribute('aria-pressed', 'true');
+        });
+      });
+    }
+    makePressedGroup('.mood-chip');
+    makePressedGroup('.phone-chip');
+  </script>
+</body>
+</html>
